@@ -1,0 +1,185 @@
+# ================== 项目基本信息 ==================
+project:
+  name: "峡谷漫步"                    # 改成你的项目名
+  name_en: "Valley Walk"             # 英文名（可选）
+  type: "navigation"                 # 项目类型: navigation/combat/strategy
+  version: "v1.0"                    # 版本号
+
+# ================== 任务介绍 ==================
+task:
+  main_objective: "从起点走到终点"      # 主要任务
+  sub_objectives:                    # 次要任务列表
+    - "拾取宝箱"
+    - "避开障碍物"
+    - "保持高速"
+  description: "训练一个智能体，让其在复杂地形内探索并学习运动策略"
+
+# ================== 计分规则 ==================
+scoring:
+  total_formula: "A积分 + B积分 + C积分"  # 总积分公式
+  rules:
+    - name: "A积分"
+      description: "到达终点"
+      points: 100
+      detail: "完成主要任务即获得100积分"
+    - name: "B积分" 
+      description: "时间奖励"
+      points: "50-步数*0.1"
+      detail: "每在规定时间内节省时间即获得相应积分"
+    - name: "C积分"
+      description: "收集奖励" 
+      points: 10
+      detail: "每收集一个宝箱即获得10积分"
+  timeout_rule: "若在最大步数内没有走到终点，则判定为任务超时，总积分为0"
+
+# ================== 环境配置 ==================
+environment:
+  map_size: [51, 51]                 # 地图大小
+  max_steps: 1000                    # 最大步数
+  view_size: [51, 51]                # 观测范围
+  
+  # 地图元素
+  elements:
+    - name: "起点"
+      symbol: 2
+      description: "智能体初始位置"
+    - name: "终点"  
+      symbol: 3
+      description: "目标位置，触发范围1个单位"
+    - name: "宝箱"
+      symbol: 4  
+      description: "可收集物品，触发范围2个单位"
+    - name: "加速增益"
+      symbol: 6
+      description: "提供速度加成，触发范围2个单位"
+    - name: "不可通行"
+      symbol: 0
+      description: "障碍物区域"
+    - name: "可通行"
+      symbol: 1  
+      description: "正常通行区域"
+
+  # 配置参数
+  config_params:
+    - name: "treasure_id"
+      type: "list of int"
+      default: "[]"
+      description: "宝箱id，数组，id取值范围：0~9"
+    - name: "treasure_count"
+      type: "int" 
+      default: 0
+      description: "生成随机宝箱时的宝箱数量，取值范围为0~10"
+    - name: "treasure_random"
+      type: "bool"
+      default: false
+      description: "是否生成随机宝箱，false表示固定宝箱，true表示随机宝箱"
+    - name: "max_step"
+      type: "int"
+      default: 1000
+      description: "最大步数，取值范围1~2000"
+
+# ================== 观测信息 ==================
+observation:
+  # 特征数据
+  features:
+    - name: "map_info"
+      type: "array[51][51]"
+      description: "以英雄为中心的局部地图信息"
+    - name: "position"
+      type: "array[2]" 
+      description: "智能体当前位置坐标[x, y]"
+    - name: "legal_action"
+      type: "array[2]"
+      description: "合法动作掩码，[移动方向, 超级闪现方向]"
+    - name: "super_flash_cd"
+      type: "int"
+      description: "超级闪现冷却时间"
+
+  # 额外信息
+  extra_info:
+    - name: "frame_no"
+      type: "int"
+      description: "当前环境实例运行时的帧号"
+    - name: "terminated"
+      type: "int"  
+      description: "当前环境实例是否结束"
+    - name: "truncated"
+      type: "int"
+      description: "当前环境实例是否异常或中断"
+
+# ================== 动作空间 ==================
+action_space:
+  type: "discrete"
+  size: 16
+  description: "16维离散动作空间"
+  actions:
+    - range: "0-7"
+      description: "8个移动方向（上下左右及4个斜角方向）"
+    - range: "8-15" 
+      description: "8个超级闪现方向（需要检查冷却时间）"
+
+# ================== 算法信息 ==================
+algorithms:
+  - name: "DQN"
+    description: "深度Q网络算法"
+    advantages: ["易于实现", "训练稳定", "适合离散动作空间"]
+    disadvantages: ["样本效率较低", "需要经验回放"]
+    save_limit: 10
+  - name: "PPO"
+    description: "近端策略优化算法" 
+    advantages: ["样本效率高", "训练稳定", "支持连续动作"]
+    disadvantages: ["调参复杂", "计算开销大"]
+    save_limit: 100
+  - name: "A2C"
+    description: "优势演员评论家算法"
+    advantages: ["结构简单", "收敛快速"]
+    disadvantages: ["方差较大", "需要仔细调参"]
+    save_limit: 100
+
+# ================== 监控指标 ==================
+monitoring:
+  algorithm_metrics:
+    - name: "reward"
+      description: "最近10局平均每局的累积回报，反应智能体能力"
+    - name: "loss"
+      description: "算法损失函数值，反应训练收敛情况"
+    - name: "epsilon"
+      description: "探索率，DQN算法中的ε-贪婪策略参数"
+  
+  environment_metrics:
+    - name: "episode_length"
+      description: "每局游戏步数"
+    - name: "success_rate"
+      description: "成功到达终点的比例"
+    - name: "treasure_collected"
+      description: "每局收集的宝箱数量"
+
+# ================== 图片资源 ==================
+images:
+  - key: "map_overview"
+    path: "../static/img/map_overview.png"  # 相对于doc_generator的路径
+    description: "地图全貌示意图"
+    alt_text: "游戏地图"
+  - key: "view_size"
+    path: "../static/img/view_size.png"
+    description: "观测视野范围示意图" 
+    alt_text: "视野范围"
+  - key: "terrain_types"
+    path: "../static/img/terrain_types.png"
+    description: "地形类型说明图"
+    alt_text: "地形类型"
+
+# ================== 评估配置 ==================
+evaluation:
+  default_config: |
+    [env_conf]
+    # 宝箱id，数组，id取值范围：0~9
+    treasure_id = []
+    # 生成随机宝箱时的宝箱数量
+    treasure_count = 0  
+    # 是否生成随机宝箱
+    treasure_random = false
+    # 最大步数
+    max_step = 1000
+  
+  config_description: "评估时用户需要在提交任务界面进行宝箱配置"
