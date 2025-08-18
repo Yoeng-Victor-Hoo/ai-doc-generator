@@ -7,20 +7,20 @@ sidebar_class_name: 'bold'
 
 ## 环境配置
 
-在智能体和环境的交互中，首先会调用`env.reset`方法，该方法接受一个`usr_conf`参数，这个参数通过读取`xxx.toml`文件的内容来实现定制化的环境配置。因此，用户可以通过修改`xxx.toml`文件中的内容来调整环境配置。todo2
+在智能体和环境的交互中，首先会调用`env.reset`方法，该方法接受一个`usr_conf`参数，这个参数通过读取`train_env_conf.toml`文件的内容来实现定制化的环境配置。因此，用户可以通过修改`train_env_conf.toml`文件中的内容来调整环境配置。
 
 ```python
 # usr_conf为用户传入的环境配置
 这里放具体的代码实现，如：
 obs, extra_info = env.reset(usr_conf=usr_conf)
 或
-usr_conf = read_usr_conf("agent_ppo/conf/train_env_conf.toml", logger)
+usr_conf = read_usr_conf("train_env_conf.toml", logger)
 observation, extra_info = env.reset(usr_conf=usr_conf)
 ```
 
 `train_env_conf.toml`中包含以下配置信息：
 
-【todo】需补充表格
+【环境配置表格】
 
 > **💡 补充说明**：
 > 1. **`train_env_conf.toml`文件中的配置仅在训练时生效**，请按上表数据描述进行配置。若配置错误，训练任务会变为“失败”状态，此时可以通过查看**env模块的错误日志**进行排查。
@@ -30,7 +30,7 @@ observation, extra_info = env.reset(usr_conf=usr_conf)
 
 ```yaml
 
-【todo】需补充代码
+【环境配置代码】
 
 ```
 
