@@ -1,0 +1,152 @@
+# ================== 项目基本信息 ==================
+project:
+  name: "项目名称"                    # 改成你的项目名
+  name_en: "Project Name"            # 英文名（可选）
+  type: "type"                       # 项目类型: navigation/combat/strategy/puzzle等
+  version: "v1.0"                    # 版本号
+
+# ================== 任务介绍 ==================
+task:
+  main_objective: "主要任务目标"      # 主要任务
+  sub_objectives:                    # 次要任务列表
+    - "次要任务1"
+    - "次要任务2"
+    - "次要任务3"
+  description: "任务总体描述"
+
+# ================== 计分规则 ==================
+scoring:
+  total_formula: "总积分计算公式"     # 总积分公式
+  rules:
+    - name: "积分项A"
+      description: "积分项描述"
+      points: "积分数值或公式"
+      detail: "详细说明（可选）"
+    - name: "积分项B" 
+      description: "积分项描述"
+      points: "积分数值或公式"
+      detail: "详细说明（可选）"
+  timeout_rule: "超时规则说明"
+
+# ================== 环境配置 ==================
+environment:
+  map_size: [x, x]               # 地图大小 [宽, 高]
+  max_steps: 1000                    # 最大步数
+  view_size: [50, 50]                # 观测范围 [宽, 高]
+  
+  # 地图元素（根据实际项目调整）
+  elements:
+    - name: "元素1"
+      symbol: 0                      # 元素标识符
+      description: "元素描述"
+    - name: "元素2"  
+      symbol: 1
+      description: "元素描述"
+    # 添加更多元素...
+
+  # 配置参数（根据实际项目调整）
+  config_params:
+    - name: "param1"
+      type: "int"                    # int/bool/float/string/list等
+      default: 0
+      description: "参数描述"
+    - name: "param2"
+      type: "bool" 
+      default: false
+      description: "参数描述"
+    # 添加更多参数...
+
+# ================== 观测信息 ==================
+observation:
+  # 特征数据
+  features:
+    - name: "feature1"
+      type: "数据类型"
+      description: "特征描述"
+    - name: "feature2"
+      type: "数据类型" 
+      description: "特征描述"
+    # 添加更多特征...
+
+  # 额外信息
+  extra_info:
+    - name: "info1"
+      type: "数据类型"
+      description: "信息描述"
+    - name: "info2"
+      type: "数据类型"  
+      description: "信息描述"
+    # 添加更多信息...
+
+# ================== 动作空间 ==================
+action_space:
+  type: "discrete"                   # discrete/continuous/multi-discrete
+  size: 10                           # 动作空间大小
+  description: "动作空间描述"
+  actions:
+    - range: "0-4"
+      description: "动作组1描述"
+    - range: "5-9" 
+      description: "动作组2描述"
+    # 添加更多动作组...
+
+# ================== 算法信息 ==================
+algorithms:
+  - name: "算法1"
+    description: "算法描述"
+    advantages: ["优点1", "优点2"]
+    disadvantages: ["缺点1", "缺点2"]
+    save_limit: 100
+  - name: "算法2"
+    description: "算法描述" 
+    advantages: ["优点1", "优点2"]
+    disadvantages: ["缺点1", "缺点2"]
+    save_limit: 100
+  # 添加更多算法...
+
+# ================== 监控指标 ==================
+monitoring:
+  algorithm_metrics:
+    - name: "metric1"
+      description: "指标描述"
+    - name: "metric2"
+      description: "指标描述"
+    # 添加更多算法指标...
+  
+  environment_metrics:
+    - name: "metric1"
+      description: "指标描述"
+    - name: "metric2"
+      description: "指标描述"
+    # 添加更多环境指标...
+
+# ================== 图片资源 ==================
+images:
+  - key: "image1"
+    path: "../static/img/image1.png"
+    description: "图片描述"
+    alt_text: "替代文本"
+  - key: "image2"
+    path: "../static/img/image2.png"
+    description: "图片描述" 
+    alt_text: "替代文本"
+  # 添加更多图片...
+
+# ================== 评估配置 ==================
+evaluation:
+  default_config: |
+    [env_conf]
+    # 参数1说明
+    param1 = value1
+    # 参数2说明
+    param2 = value2
+    # 添加更多参数...
+  
+  config_description: "评估配置说明"
+
+# ================== 自定义配置 ==================
+# 可以根据项目需要添加其他配置节
+custom:
+  # 自定义配置项
+  key1: "value1"
+  key2: "value2"
